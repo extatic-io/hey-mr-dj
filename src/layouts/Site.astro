@@ -1,0 +1,65 @@
+---
+import { routes, type Settings } from '../lib/content';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  settings?: Settings;
+}
+const { title, description, settings } = Astro.props;
+const name = settings?.title ?? 'Hey Mr. DJ';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL('/images/dance-floor.jpg', Astro.site);
+const isMissing = Astro.url.pathname === '/404/' || Astro.url.pathname === '/404.html' || !settings;
+const nav = { home: 'Home', services: 'Services', about: 'About', contact: 'Contact' } as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151513" />
+    <title>{title} | {name}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {isMissing ? <meta name="robots" content="noindex" /> : (
+      <link rel="canonical" href={canonical} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={name} />
+      <meta property="og:title" content={`${title} | ${name}`} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={socialImage} />
+      <meta property="og:image:width" content="1536" />
+      <meta property="og:image:height" content="1024" />
+      <meta property="og:image:alt" content={settings.hero_alt} />
+      <meta name="twitter:card" content="summary_large_image" />
+    )}
+    <!-- Google Tag Manager (GTM-XXXXXXX) head snippet goes here. -->
+  </head>
+  <body>
+    <!-- Google Tag Manager noscript snippet goes here. -->
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/"><span class="record" aria-hidden="true"></span>{name}</a>
+        <nav aria-label="Main">
+          {Object.entries(routes).map(([slug, href]) => (
+            <a href={href} aria-current={canonical.pathname === href ? 'page' : undefined}>{nav[slug as keyof typeof nav]}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div><a class="brand" href="/"><span class="record" aria-hidden="true"></span>{name}</a>
+          {settings && <p>{settings.tagline}</p>}
+        </div>
+        {settings && <p>{settings.service_area}</p>}
+        <small>© {new Date().getFullYear()} {name}</small>
+      </div>
+    </footer>
+  </body>
+</html>
