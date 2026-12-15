@@ -1,0 +1,254 @@
+{
+  "pages": {
+    "name": "Pages",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "enum": [
+            "home",
+            "services",
+            "about",
+            "contact"
+          ],
+          "title": "Slug"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Title"
+        },
+        "eyebrow": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Eyebrow"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro"
+        },
+        "seo_title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Seo title"
+        },
+        "seo_description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Seo description"
+        },
+        "section_heading": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Section heading"
+        },
+        "section_intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Section intro"
+        },
+        "detail_heading": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Detail heading"
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "eyebrow",
+        "intro",
+        "seo_title",
+        "seo_description",
+        "section_heading",
+        "section_intro",
+        "detail_heading",
+        "detail"
+      ],
+      "additionalProperties": false
+    },
+    "items": [
+      {
+        "slug": "home",
+        "title": "Good music. Great nights.",
+        "eyebrow": "Traveling DJ & emcee",
+        "intro": "A packed dance floor and a night that runs smoothly. We bring the sound, the right songs, and a steady voice on the mic to celebrations across the Midwest.",
+        "seo_title": "Traveling DJ & Emcee for Midwest Events",
+        "seo_description": "Hey Mr. DJ brings DJ sets, event sound, and emcee services to weddings, corporate events, and private parties across the Midwest.",
+        "section_heading": "Find your kind of party.",
+        "section_intro": "From a walk down the aisle to the last song of the night, we build the set around the people in the room.",
+        "detail_heading": "Have a date in mind?",
+        "detail": "Tell us where you’re celebrating and what you want the night to feel like."
+      },
+      {
+        "slug": "services",
+        "title": "The right sound for your night.",
+        "eyebrow": "DJ & emcee services",
+        "intro": "Music, microphones, and someone to keep the evening moving. We plan the transitions with you, then take care of them on the day.",
+        "seo_title": "Wedding, Corporate & Private Party DJ Services",
+        "seo_description": "Explore traveling DJ and emcee services for weddings, corporate events, and private parties throughout the Midwest.",
+        "section_heading": "What are we celebrating?",
+        "section_intro": "Every booking starts with a conversation about your guests, your venue, and the moments you want everyone to remember.",
+        "detail_heading": "Planning an event out of town?",
+        "detail": "We’re based in Chicago and travel across the Midwest. Share the venue or city and we’ll talk through setup, timing, and travel."
+      },
+      {
+        "slug": "about",
+        "title": "We read the room.",
+        "eyebrow": "About Hey Mr. DJ",
+        "intro": "Hey Mr. DJ is a Chicago-based traveling deejay and emcee service. We love a big dance-floor moment and care just as much about getting the quiet moments right.",
+        "seo_title": "About Our Chicago-Based Traveling DJ & Emcee",
+        "seo_description": "Meet Hey Mr. DJ, a Chicago-based traveling DJ and emcee service for celebrations throughout the Midwest.",
+        "section_heading": "Good nights start with good listening.",
+        "section_intro": "We ask what you love, what you’d rather skip, and who’s coming. Then we build a set with room to follow the crowd when a song catches on.",
+        "detail_heading": "A clear voice when it counts.",
+        "detail": "We coordinate cues with your planner and venue, check the microphones before guests arrive, and make introductions so everyone knows what’s next."
+      },
+      {
+        "slug": "contact",
+        "title": "Tell us what you’re planning.",
+        "eyebrow": "Contact & booking",
+        "intro": "Have a date, a venue, or an idea you’re still working out? Tell us a little about the event and what kind of music you have in mind.",
+        "seo_title": "Contact Hey Mr. DJ for Event Bookings",
+        "seo_description": "Find out what to include in a DJ and emcee inquiry for a wedding, corporate event, or private party in the Midwest.",
+        "section_heading": "Email inquiries",
+        "section_intro": "Include your event date, city or venue, estimated guest count, and any moments you’d like us to cover.",
+        "detail_heading": "A few details go a long way.",
+        "detail": "If you already have a timeline, share it along with any must-play songs. We’ll use it to talk through sound, setup, and the flow of the evening."
+      }
+    ]
+  },
+  "services": {
+    "name": "Services",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Title"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Description"
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Detail"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1,
+          "title": "Position"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "detail",
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "items": [
+      {
+        "position": 1,
+        "title": "Weddings",
+        "description": "Ceremony sound, reception music, and introductions that feel like you.",
+        "detail": "We plan cues for the processional, entrances, toasts, and first dance with your coordinator. Once the dance floor opens, we mix for the room."
+      },
+      {
+        "position": 2,
+        "title": "Corporate events",
+        "description": "Confident emceeing and well-timed music for galas, awards, and company parties.",
+        "detail": "We work from your run of show, check microphones with speakers, and keep the energy in step with the program."
+      },
+      {
+        "position": 3,
+        "title": "Private parties",
+        "description": "Custom sets for milestone birthdays, reunions, and celebrations worth traveling for.",
+        "detail": "We build the set around your favorite tracks and the mix of ages in the room. We coordinate arrival and setup with the venue."
+      }
+    ]
+  },
+  "site-settings": {
+    "name": "Site settings",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Title"
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Tagline"
+        },
+        "service_area": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Service area"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Email"
+        },
+        "contact_notice": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Contact notice"
+        },
+        "cta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Cta"
+        },
+        "hero_alt": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Hero alt"
+        },
+        "services_cta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Services link label"
+        }
+      },
+      "required": [
+        "title",
+        "tagline",
+        "service_area",
+        "email",
+        "contact_notice",
+        "cta",
+        "hero_alt",
+        "services_cta"
+      ],
+      "additionalProperties": false
+    },
+    "items": [
+      {
+        "title": "Hey Mr. DJ",
+        "tagline": "Traveling DJ & emcee",
+        "service_area": "Based in Chicago · Traveling across the Midwest",
+        "email": "bookings@heymrdj.example",
+        "contact_notice": "Hey Mr. DJ is a fictional company. This sample email address does not receive messages.",
+        "cta": "Ask about your date",
+        "hero_alt": "A DJ at the mixing desk as guests dance under blue and amber lights",
+        "services_cta": "Explore services"
+      }
+    ]
+  }
+}
